@@ -3,6 +3,10 @@ package br.com.dio.domain;
 import br.com.dio.domain.enums.Categoria;
 import lombok.Getter;
 
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter
@@ -13,6 +17,7 @@ public class Restaurante {
     private String nome;
     private String descricao;
     private Categoria categoria;
+    private List<Comida> comidas = new ArrayList<>();
 
     public Restaurante(String nome, String descricao, Categoria categoria) {
         this.id = GERADOR_ID.getAndIncrement();
@@ -20,6 +25,34 @@ public class Restaurante {
         this.descricao = descricao;
         this.categoria = categoria;
     }
+
+    public void adicionarComida(Comida comida) {
+
+        if (this.comidas == null) {
+            System.out.println("Erro ao adicionar comida!");
+            return;
+        }
+
+        this.comidas.add(comida);
+        System.out.println("Comida adicionada!");
+    }
+
+    public void removerComida(Comida comida) {
+        if (this.comidas == null) {
+            System.out.println("Erro ao remover comida!");
+        }
+        this.comidas.remove(comida);
+        System.out.println("Comida removida comida!");
+    }
+
+    public void listarComidas() {
+        if (this.comidas.isEmpty()) {
+            System.out.println("Não tem comidas!");
+            return;
+        }
+        comidas.forEach(System.out::println);
+    }
+
 
     @Override
     public String toString() {
@@ -30,6 +63,7 @@ public class Restaurante {
                 ", categoria=" + categoria +
                 '}';
     }
+
 
     public static final class RestauranteBuilder {
         private String nome;
@@ -66,5 +100,17 @@ public class Restaurante {
             }
             return new Restaurante(nome, descricao, categoria);
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Restaurante that = (Restaurante) o;
+        return id == that.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }
