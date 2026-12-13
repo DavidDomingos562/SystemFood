@@ -93,6 +93,11 @@ public class Restaurante {
         }
 
         public Restaurante build() {
+            if(nome == null || nome.isBlank()){
+                throw new IllegalArgumentException("Nome nulo ou vazio");
+            }else if(categoria == null){
+                throw new IllegalArgumentException("Categoria invalida ou nula");
+            }
             return new Restaurante(nome, descricao, categoria);
         }
     }
