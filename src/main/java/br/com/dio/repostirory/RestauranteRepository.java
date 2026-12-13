@@ -6,6 +6,7 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 @Getter
 public class RestauranteRepository {
@@ -24,5 +25,10 @@ public class RestauranteRepository {
 
     public List<Restaurante> getRestaurantes() {
         return Collections.unmodifiableList(restaurantes);
+    }
+    public Optional<Restaurante> buscarPorId(int idRestaurante){
+        return restaurantes.stream()
+                .filter(r -> r.getId() == idRestaurante)
+                .findFirst();
     }
 }
