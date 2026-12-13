@@ -3,6 +3,8 @@ package br.com.dio.domain;
 import br.com.dio.domain.enums.Categoria;
 import lombok.Getter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter
@@ -13,6 +15,7 @@ public class Restaurante {
     private String nome;
     private String descricao;
     private Categoria categoria;
+    private List<Comidas> comidas = new ArrayList<>();
 
     public Restaurante(String nome, String descricao, Categoria categoria) {
         this.id = GERADOR_ID.getAndIncrement();
