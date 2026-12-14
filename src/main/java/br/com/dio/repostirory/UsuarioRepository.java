@@ -12,10 +12,10 @@ public class UsuarioRepository {
 
     public void adicionar(Usuario usuario) {
         if (usuario == null) {
-            System.out.println("Erro ao cadastrar usuario");
-            return;
+            throw new IllegalArgumentException("Usuario invalido");
         }
         usuarios.add(usuario);
+
     }
     public List<Usuario> getUsuarios() {
         return Collections.unmodifiableList(usuarios);

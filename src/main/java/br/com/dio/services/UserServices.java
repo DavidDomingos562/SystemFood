@@ -11,12 +11,13 @@ public class UserServices {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public void cadastrarUsuario(String nome, String email) {
+    public Usuario cadastrarUsuario(String nome, String email) {
         Usuario usuario = Usuario.UsuarioBuilder.anUsuario()
                 .nome(nome)
                 .email(email)
                 .build();
         usuarioRepository.adicionar(usuario);
+        return usuario;
 
     }
     public void listarUsuarios() {
