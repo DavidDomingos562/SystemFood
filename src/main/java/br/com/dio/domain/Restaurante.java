@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter
 public class Restaurante {
-    private static AtomicInteger GERADOR_ID = new AtomicInteger(1);
+    private static final AtomicInteger GERADOR_ID = new AtomicInteger(1);
 
     private int id;
     private String nome;
@@ -26,22 +26,23 @@ public class Restaurante {
         this.categoria = categoria;
     }
 
-    public void adicionarComida(Comida comida) {
+    public Comida adicionarComida(Comida comida) {
 
-        if (this.comidas == null) {
-            System.out.println("Erro ao adicionar comida!");
-            return;
+        if (comida == null) {
+            System.out.println("Algo deu Errado");
+            return null;
         }
-
+        comida.setRestaurante(this);
         this.comidas.add(comida);
         System.out.println("Comida adicionada!");
+        return comida;
     }
 
     public void removerComida(Comida comida) {
-        if (this.comidas == null) {
-            System.out.println("Erro ao remover comida!");
+        if (comida == null || !comidas.remove(comida)) {
+            System.out.println("Comida não encontrada!");
+            return;
         }
-        this.comidas.remove(comida);
         System.out.println("Comida removida comida!");
     }
 
