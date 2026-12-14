@@ -18,12 +18,23 @@ public class Restaurante {
     private String descricao;
     private Categoria categoria;
     private List<Comida> comidas = new ArrayList<>();
+    private List<Pedido> pedidosRecebidos = new ArrayList<>();
 
     public Restaurante(String nome, String descricao, Categoria categoria) {
         this.id = GERADOR_ID.getAndIncrement();
         this.nome = nome;
         this.descricao = descricao;
         this.categoria = categoria;
+    }
+
+    public void verPedidosRecebidos() {
+        for (Pedido pedido : pedidosRecebidos) {
+            System.out.println(pedido);
+        }
+    }
+
+    public void receberPedido(Pedido pedido) {
+        pedidosRecebidos.add(pedido);
     }
 
     public Comida adicionarComida(Comida comida) {
@@ -52,6 +63,22 @@ public class Restaurante {
             return;
         }
         comidas.forEach(System.out::println);
+    }
+
+    public void aceitar(Pedido pedido) {
+        verificarPedido(pedido);
+        pedido.aceita();
+    }
+
+    public void cancelar(Pedido pedido) {
+        verificarPedido(pedido);
+        pedido.cancelar();
+    }
+
+    public void verificarPedido(Pedido pedido) {
+        if (!pedidosRecebidos.contains(pedido)) {
+            throw new IllegalArgumentException("Pedido não encontrado!");
+        }
     }
 
 
@@ -94,9 +121,9 @@ public class Restaurante {
         }
 
         public Restaurante build() {
-            if(nome == null || nome.isBlank()){
+            if (nome == null || nome.isBlank()) {
                 throw new IllegalArgumentException("Nome nulo ou vazio");
-            }else if(categoria == null){
+            } else if (categoria == null) {
                 throw new IllegalArgumentException("Categoria invalida ou nula");
             }
             return new Restaurante(nome, descricao, categoria);

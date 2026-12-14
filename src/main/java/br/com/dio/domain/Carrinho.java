@@ -63,4 +63,8 @@ public class Carrinho {
             System.out.println(item.getComida() + " x" + item.getQuantidade());
         }
     }
+
+    public List<ItemCarrinho> getComidas() {
+        return List.copyOf(comidas);
+    }
 }

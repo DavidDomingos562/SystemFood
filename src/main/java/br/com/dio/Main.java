@@ -1,32 +1,36 @@
 package br.com.dio;
 
-import br.com.dio.domain.Carrinho;
-import br.com.dio.domain.Comida;
-import br.com.dio.domain.Restaurante;
+import br.com.dio.domain.*;
 import br.com.dio.domain.enums.Categoria;
+import br.com.dio.domain.interfaces.Notificar;
 import br.com.dio.repostirory.RestauranteRepository;
 import br.com.dio.repostirory.UsuarioRepository;
+import br.com.dio.services.PedidoServices;
 import br.com.dio.services.RestauranteServices;
 import br.com.dio.services.UserServices;
 
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
         Carrinho carrinho = new Carrinho();
+        Notificar notificar = new NotificadorConsole();
+        PedidoServices pedidoServices = new PedidoServices(notificar);
+
         RestauranteRepository restauranteRepository = new RestauranteRepository();
         RestauranteServices restauranteServices = new RestauranteServices(restauranteRepository);
+
         UsuarioRepository usuarioRepository = new UsuarioRepository();
         UserServices usuarioServices = new UserServices(usuarioRepository);
-        usuarioServices.cadastrarUsuario(
+
+        Usuario david = usuarioServices.cadastrarUsuario(
                 "David",
                 "david123@gmail.com"
         );
-        usuarioServices.cadastrarUsuario(
+        Usuario marissol = usuarioServices.cadastrarUsuario(
                 "Marissol",
                 "marissol12@gmail.com"
         );
-        restauranteServices.cadastrarRestaurante(
+        Restaurante valPizzaria = restauranteServices.cadastrarRestaurante(
                 "Pizzaria do Val",
                 "A melhor pizzaria do cariri",
                 Categoria.PIZZARIA);
@@ -34,12 +38,12 @@ public class Main {
                 "Nanda Burgers",
                 "Hamburguers gurmer",
                 Categoria.HAMBUERGUERIA);
-        restauranteServices.cadastrarRestaurante(
+        Restaurante matutus = restauranteServices.cadastrarRestaurante(
                 "Matutus Pizzaria",
                 "Pizzaria de matutu",
                 Categoria.PIZZARIA
         );
-        restauranteServices.cadastrarRestaurante(
+        Restaurante mariaPitanga = restauranteServices.cadastrarRestaurante(
                 "Maria Pitanga",
                 "A melhor açaiteria que você vai encontrar",
                 Categoria.SORVETERIA
@@ -51,22 +55,16 @@ public class Main {
            "Pizza de Carne de Sol", "Massa Artesanal com catupiry", 49.99
         ));
 
-
-        System.out.println("=--==--==--=-=-=--=");
-        restauranteServices.listarComidas(1);
-
-        System.out.println("=--=-=-=-=-=-=-==--==--=--==-");
         carrinho.adicionarComida(pizzaCalabresaVal, 2);
         carrinho.adicionarComida(pizzaCarneDeSolVal, 1);
-        System.out.println("=--=-=--=-=-==--=-=-=--=-=-=-=");
-        carrinho.mostrarCarrinho();
-        System.out.println("--=-=-=-=-=-=-=-==--=-==-");
-        carrinho.calcularTotal();
-        System.out.println("=-=-=-=-=-=-=-=-=-");
-        carrinho.removerUmaUnidade(pizzaCalabresaVal);
-        System.out.println("-=-==--=-=--=-");
-        carrinho.mostrarCarrinho();
 
+
+
+        System.out.println("-=-=-=-=-==--=-=-=-=-=-=-=-=");
+        Pedido pedido = pedidoServices.finalizarPedido(marissol, carrinho);
+        System.out.println("-=--=-==--=-=-==--=-=");
+        valPizzaria.aceitar(pedido);
+        valPizzaria.verPedidosRecebidos();
 
     }
 
