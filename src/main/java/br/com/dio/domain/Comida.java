@@ -1,9 +1,12 @@
 package br.com.dio.domain;
 
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
+@Setter
 public class Comida {
+    private Restaurante restaurante;
     private String nome;
     private String descricao;
     private double preco;
@@ -14,10 +17,12 @@ public class Comida {
         this.preco = preco;
     }
 
+
     @Override
     public String toString() {
         return "Comida{" +
-                "nome='" + nome + '\'' +
+                "restaurante=" + restaurante.getNome() +
+                ", nome='" + nome + '\'' +
                 ", descricao='" + descricao + '\'' +
                 ", preco=" + preco +
                 '}';

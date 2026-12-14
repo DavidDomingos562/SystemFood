@@ -22,4 +22,6 @@ public class UserServices {
     public void listarUsuarios() {
         usuarioRepository.getUsuarios().forEach(System.out::println);
     }
+
+
 }
