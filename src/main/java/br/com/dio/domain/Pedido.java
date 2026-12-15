@@ -34,12 +34,20 @@ public class Pedido {
         status = novoStatus;
 
     }
+    public String todosPedidos(){
+        StringBuilder sb = new StringBuilder();
+        for (ItemCarrinho item : itens) {
+            sb.append(item.getComida().getNome()).append(", ");
+        }
+        return sb.toString();
+
+    }
     @Override
     public String toString() {
         return "Pedido{" +
                 usuario +
                 ", restaurante=" + restaurante.getNome() +
-                ", itens=" + itens.getFirst().getComida().getNome() +
+                ", itens=" + todosPedidos() +
                 ", preco=" + preco +
                 ", status=" + status +
                 '}';
