@@ -1,4 +1,4 @@
-# SystemFood
+# delivery-system-java
 
 Sistema de delivery de comida feito em **Java**, rodando no console. Ele simula o fluxo básico de um app de pedidos: cadastro de usuários e restaurantes, cardápio, carrinho de compras e o pedido sendo recebido e aceito pelo restaurante.
 
