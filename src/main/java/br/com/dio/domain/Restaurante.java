@@ -1,14 +1,16 @@
 package br.com.dio.domain;
 
 import br.com.dio.domain.enums.Categoria;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Getter
 public class Restaurante {
     private static final AtomicInteger GERADOR_ID = new AtomicInteger(1);
@@ -130,15 +132,5 @@ public class Restaurante {
         }
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Restaurante that = (Restaurante) o;
-        return id == that.id;
-    }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(id);
-    }
 }

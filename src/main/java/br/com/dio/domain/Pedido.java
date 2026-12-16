@@ -2,9 +2,11 @@ package br.com.dio.domain;
 
 import br.com.dio.domain.enums.StatusPedido;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
+@RequiredArgsConstructor
 @Getter
 public class Pedido {
     private final Usuario usuario;
@@ -13,12 +15,6 @@ public class Pedido {
     private final double preco;
     private StatusPedido status =  StatusPedido.PENDENTE;
 
-    public Pedido(Usuario usuario, Restaurante restaurante, List<ItemCarrinho> itens, double preco) {
-        this.usuario = usuario;
-        this.restaurante = restaurante;
-        this.itens = itens;
-        this.preco = preco;
-    }
     public void aceita() {
         responder(StatusPedido.ACEITO);
     }

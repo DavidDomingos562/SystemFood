@@ -53,7 +53,7 @@ public class Carrinho {
         for (ItemCarrinho item : comidas) {
             total += item.calcularCarrinho();
         }
-        System.out.println("Total do carrinho: " + total);
+        System.out.printf("Total do carrinho: %.2f\n", total);
         return total;
     }
 

@@ -54,10 +54,13 @@ public class Main {
         Comida pizzaCarneDeSolVal = restauranteServices.adicionarComida(1, new Comida(
            "Pizza de Carne de Sol", "Massa Artesanal com catupiry", 49.99
         ));
+        Comida refriCocaVal = restauranteServices.adicionarComida(1, new Comida(
+                "Coca Cola", "", 12
+        ));
+
 
         carrinho.adicionarComida(pizzaCalabresaVal, 2);
         carrinho.adicionarComida(pizzaCarneDeSolVal, 1);
-
 
 
         System.out.println("-=-=-=-=-==--=-=-=-=-=-=-=-=");

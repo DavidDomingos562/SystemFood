@@ -1,8 +1,10 @@
 package br.com.dio.domain;
 
+import lombok.Builder;
 import lombok.Getter;
 
 import java.util.concurrent.atomic.AtomicInteger;
+
 
 @Getter
 public class Usuario {
@@ -26,6 +28,7 @@ public class Usuario {
                 ", email='" + email + '\'' +
                 '}';
     }
+
 
     public static final class UsuarioBuilder {
         private String nome;
