@@ -28,7 +28,7 @@ Sistema de delivery de comida feito em **Java**, rodando no console. Ele simula 
 
 - Java 21
 - Maven
-- [Lombok](https://projectlombok.org/) (`@Getter`, `@Setter`)
+- [Lombok](https://projectlombok.org/) (`@Getter`, `@Setter`, `@Build`, `@RequiredArgsConstructor`, `@AllArgsConstructor`, `@EqualsAndHashCode`)
 
 ---
 
