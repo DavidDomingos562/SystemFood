@@ -12,7 +12,7 @@ public class UserServices {
     }
 
     public Usuario cadastrarUsuario(String nome, String email) {
-        Usuario usuario = Usuario.UsuarioBuilder.anUsuario()
+        Usuario usuario = Usuario.builder()
                 .nome(nome)
                 .email(email)
                 .build();

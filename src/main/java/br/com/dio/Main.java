@@ -48,15 +48,12 @@ public class Main {
                 "A melhor açaiteria que você vai encontrar",
                 Categoria.SORVETERIA
         );
-        Comida pizzaCalabresaVal = restauranteServices.adicionarComida(1, new Comida(
-                "Pizza de Calabresa", "Massa Artesanal com cheddar", 59.99
-        ));
-        Comida pizzaCarneDeSolVal = restauranteServices.adicionarComida(1, new Comida(
-           "Pizza de Carne de Sol", "Massa Artesanal com catupiry", 49.99
-        ));
-        Comida refriCocaVal = restauranteServices.adicionarComida(1, new Comida(
-                "Coca Cola", "", 12
-        ));
+        Comida pizzaCalabresaVal = restauranteServices.adicionarComida(1,
+                "Pizza Calabresa", "Massa Artesanal", 59.99);
+        Comida pizzaCarneDeSolVal = restauranteServices.adicionarComida(1,
+                "Pizza de Carne de Sol", "Massa Artesanal com catupiry", 49.99);
+        Comida refriCocaVal = restauranteServices.adicionarComida(1,
+                "Coca Cola", "", 12);
 
 
         carrinho.adicionarComida(pizzaCalabresaVal, 2);

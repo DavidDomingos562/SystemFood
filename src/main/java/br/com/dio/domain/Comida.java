@@ -1,5 +1,6 @@
 package br.com.dio.domain;
 
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,6 +12,7 @@ public class Comida {
     private String descricao;
     private double preco;
 
+    @Builder
     public Comida(String nome, String descricao, double preco) {
         this.nome = nome;
         this.descricao = descricao;
